@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Warm brown/tan site theme — brown-600 (#6F4E37) is primary, tan-100 (#e5d3bf) is the light wash. */
+  --color-primary-50: 250 243 236;
+  --color-primary-100: 236 211 191;
+  --color-primary-200: 224 193 168;
+  --color-primary-300: 209 168 136;
+  --color-primary-400: 185 138 102;
+  --color-primary-500: 143 106 76;
+  --color-primary-600: 111 78 55;
+  --color-primary-700: 92 64 41;
+  --color-primary-800: 74 51 32;
+  --color-primary-900: 58 40 24;
+
+  --color-accent-300: 243 201 138;
+  --color-accent-400: 232 169 76;
+  --color-accent-500: 217 143 46;
+  --color-accent-600: 184 114 28;
+
+  /* Actual fixed-header height, kept in sync by Navbar via ResizeObserver — this
+     is just the first-paint fallback before that JS runs. */
+  --header-h: 190px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-white text-ink font-sans antialiased transition-colors duration-300;
+}
+
+h1, h2, h3, h4 {
+  @apply font-display;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+.container-x {
+  @apply max-w-7xl mx-auto px-5 sm:px-8;
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-primary-600 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-primary-600/30 transition-all duration-300 [transform-style:preserve-3d] [transform:perspective(600px)] hover:bg-primary-700 hover:shadow-xl hover:shadow-primary-600/40 hover:[transform:perspective(600px)_translateY(-3px)_translateZ(12px)_rotateX(8deg)] active:[transform:perspective(600px)_translateY(0)_translateZ(0)_rotateX(0deg)_scale(0.97)];
+}
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-ink/15 bg-white px-6 py-3 text-sm font-bold text-ink transition-all duration-300 [transform-style:preserve-3d] [transform:perspective(600px)] hover:border-primary-600 hover:text-primary-600 hover:[transform:perspective(600px)_translateY(-3px)_translateZ(12px)_rotateX(8deg)] active:[transform:perspective(600px)_translateY(0)_translateZ(0)_rotateX(0deg)_scale(0.97)];
+}
+
+.section-eyebrow {
+  @apply inline-block rounded-full bg-primary-50 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-primary-700;
+}
+
+/* --- 3D animation primitives -------------------------------------------- */
+/* Applied to a reveal block's wrapper so its motion children (which set
+   rotateX) get real foreshortened depth instead of a flat skew. Scoped
+   per-section (never on body/html) so it can't turn fixed-position headers,
+   popups, or modals into elements fixed-relative-to-an-ancestor instead of
+   the viewport. */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+/* Cursor/scroll-tracked tilt targets (see TiltCard) need their own 3D space
+   so child depth (icons, images) can lift on the Z axis. */
+.preserve-3d {
+  transform-style: preserve-3d;
+}
