@@ -1431,7 +1431,7 @@ const AdminDashboard = () => {
   return (
     <div className="flex min-h-screen bg-primary-50/30">
       {/* SIDEBAR */}
-      <aside className="hidden w-64 shrink-0 flex-col border-r border-ink/5 bg-white md:flex">
+    <aside className="hidden w-64 shrink-0 flex-col border-r border-ink/5 bg-white lg:flex">
         <div className="flex items-center px-6 py-5">
           <img src="/assets/logo.svg" alt="AchieverPath Logo" className="h-14 w-auto object-contain" />
         </div>
@@ -1467,31 +1467,29 @@ const AdminDashboard = () => {
       </aside>
 
       {/* MAIN CONTENT */}
-      <div className="flex-1 overflow-x-hidden">
-        <div ref={topRef} className="container-x py-8">
-          <div className="mb-8 flex items-center justify-between md:hidden">
-            <h1 className="font-display text-xl font-bold text-ink">{activeLabel}</h1>
-            <button onClick={logout} className="flex items-center gap-2 text-sm font-semibold text-ink/60 hover:text-red-600">
+      <div className="min-w-0 flex-1 overflow-x-hidden">
+        <div ref={topRef} className="container-x min-w-0 scroll-mt-24 py-5 sm:py-8">
+          <div className="sticky top-0 z-20 -mx-5 mb-5 border-b border-ink/5 bg-primary-50/95 px-5 pb-3 pt-3 backdrop-blur sm:-mx-8 sm:px-8 lg:hidden">
+            <div className="mb-3 flex items-center justify-between gap-3">
+              <h1 className="min-w-0 truncate font-display text-xl font-bold text-ink">{activeLabel}</h1>
+              <button onClick={logout} className="flex shrink-0 items-center gap-2 text-sm font-semibold text-ink/60 hover:text-red-600">
               <FaSignOutAlt /> Logout
-            </button>
-          </div>
-
-          {/* Mobile tab bar */}
-          <div className="mb-6 flex gap-2 overflow-x-auto pb-2 md:hidden">
-            {navItems.map((item) => (
-              <button
-                key={item.id}
-                onClick={() => setTab(item.id)}
-                className={`shrink-0 rounded-full px-4 py-1.5 text-xs font-bold ${
-                  tab === item.id ? "bg-primary-600 text-white" : "bg-white text-ink/60"
-                }`}
-              >
-                {item.label}
               </button>
-            ))}
+            </div>
+            <label className="sr-only" htmlFor="mobile-dashboard-section">Dashboard section</label>
+            <select
+              id="mobile-dashboard-section"
+              value={tab}
+              onChange={(event) => setTab(event.target.value)}
+              className="w-full rounded-xl border border-ink/10 bg-white px-3 py-2.5 text-sm font-semibold text-ink shadow-sm focus:border-primary-400 focus:outline-none focus:ring-2 focus:ring-primary-100"
+            >
+              {navItems.map((item) => (
+                <option key={item.id} value={item.id}>{item.label}</option>
+              ))}
+            </select>
           </div>
 
-          <h1 className="mb-6 hidden font-display text-2xl font-bold text-ink md:block">{activeLabel}</h1>
+          <h1 className="mb-6 hidden font-display text-2xl font-bold text-ink lg:block">{activeLabel}</h1>
 
           <motion.div
             key={tab}
@@ -3004,7 +3002,7 @@ const AdminDashboard = () => {
                       }))}
                     >
                       <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-                      <XAxis dataKey="name" tick={{ fontSize: 11 }} />
+                      <XAxis dataKey="name" interval={0} angle={-30} textAnchor="end" height={65} tick={{ fontSize: 10 }} />
                       <YAxis allowDecimals={false} tick={{ fontSize: 11 }} />
                       <Tooltip />
                       <Bar dataKey="enrollments" fill="#0C8A6C" radius={[6, 6, 0, 0]} />
